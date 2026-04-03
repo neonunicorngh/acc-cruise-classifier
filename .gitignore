@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+seed_search_runs/
+outputs/
+outputs_accuracy_seed13/
+outputs_final_cnn/
+outputs_final_cnn_seed*/
+acc_*.log
