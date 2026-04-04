@@ -40,7 +40,7 @@ y_t = f(v_t, v_{t-1}, ..., v_{t-k})
 ---
 
 ## Training
-- Loss: Binary Cross Entropy
+- Loss: Binary Cross Entropy (final model)
 - Optimizer: Adam
 - Learning rate: 8e-4
 - Batch size: 256
@@ -55,6 +55,29 @@ y_t = f(v_t, v_{t-1}, ..., v_{t-k})
 - Recall: 0.9336
 - F1 Score: 0.8567
 - Threshold: 0.46
+
+---
+
+## Additional Experiments
+
+### Focal Tversky Loss (Imbalance Handling)
+
+An additional experiment was conducted using **Focal Tversky Loss** to address class imbalance.
+
+#### Results
+- Accuracy: ~0.62  
+- Precision: ~0.62  
+- Recall: 1.00  
+- F1 Score: ~0.77  
+
+#### Observation
+The model collapsed to predicting the positive class (ACC ON) for most samples, resulting in:
+- Perfect recall
+- Poor precision and accuracy
+
+#### Conclusion
+Focal Tversky Loss caused overprediction of the positive class and degraded performance.  
+Therefore, Binary Cross Entropy was selected for the final model.
 
 ---
 
@@ -73,13 +96,13 @@ Missing signals likely include:
 
 ## Saved Model (Submission)
 
-Located in: outputs_final_submission/
+Located in: `outputs_final_submission/`
 
 Files:
-- best_accnet.pt → trained model
-- scaler.json → normalization info
-- accnet.onnx → deployment model
-- accnet.onnx.data → ONNX weights
+- `best_accnet.pt` → trained PyTorch model  
+- `scaler.json` → normalization parameters  
+- `accnet.onnx` → deployment model  
+- `accnet.onnx.data` → ONNX weights  
 
 ---
 
@@ -88,3 +111,10 @@ Files:
 ### Train
 ```bash
 bash scripts/run_train.sh
+
+---
+
+## Notes
+- Tried larger window (k = 50) → no major improvement
+- Final choice: k = 10 (simpler + required)
+- Multiple seeds tested → seed 13 performed best
